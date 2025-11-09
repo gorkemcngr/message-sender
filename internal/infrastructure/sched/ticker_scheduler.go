@@ -3,11 +3,10 @@ package sched
 import (
 	"context"
 	"log"
-	"sync"
-	"time"
-
 	"message-sender/internal/application/sending"
 	"message-sender/internal/domain"
+	"sync"
+	"time"
 )
 
 type TickerScheduler struct {

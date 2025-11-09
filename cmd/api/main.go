@@ -53,11 +53,11 @@ func main() {
 		cfg.Redis.TTL.Duration,
 	)
 	if err != nil {
-		log.Printf("⚠️  Redis client initialization failed: %v (idempotency disabled)", err)
+		log.Printf("Redis client initialization failed: %v (idempotency disabled)", err)
 		idempotencyChecker = nil
 	} else {
 		idempotencyChecker = rdb
-		log.Printf("✅ Redis client initialized (idempotency enabled)")
+		log.Printf("Redis client initialized (idempotency enabled)")
 		defer func() {
 			if err := rdb.Close(); err != nil {
 				log.Printf("redis close: %v", err)
@@ -102,7 +102,7 @@ func main() {
 	if err := scheduler.Start(rootCtx); err != nil {
 		log.Fatalf("scheduler start failed: %v", err)
 	}
-	log.Println("✅ Scheduler started automatically")
+	log.Println("Scheduler started automatically")
 
 	addr := ":" + cfg.App.Port
 	go func() {

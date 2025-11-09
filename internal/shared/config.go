@@ -82,14 +82,6 @@ func NewConfig() *Config {
 	secs := readSecretsYAML(secPath)
 	cfg.DB.Name = secs.DB.Name
 	cfg.DB.Password = secs.DB.Password
-
-	if cfg.DB.Name == "" {
-		log.Fatalf("❌ secrets: db.name boş olamaz (dosya: %s)", secPath)
-	}
-	if cfg.DB.Password == "" {
-		log.Println("⚠️  secrets: db.password boş (parolasız bağlantı varsayılıyor)")
-	}
-
 	cfg.DB.URL = buildPostgresDSN(
 		cfg.DB.User,
 		cfg.DB.Password,
@@ -99,7 +91,7 @@ func NewConfig() *Config {
 		cfg.DB.SSLMode,
 	)
 
-	log.Printf("✅ Config loaded (env=%s, port=%s, db_host=%s, db_name=%s, user=%s)",
+	log.Printf("Config loaded (env=%s, port=%s, db_host=%s, db_name=%s, user=%s)",
 		cfg.App.Env, cfg.App.Port, cfg.DB.Host, cfg.DB.Name, cfg.DB.User)
 
 	return cfg
@@ -118,11 +110,11 @@ func buildPostgresDSN(user, password, host string, port int, dbName, sslmode str
 func readConfigYAML(path string) *Config {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		log.Fatalf("❌ cannot read config file %s: %v", path, err)
+		log.Fatalf("cannot read config file %s: %v", path, err)
 	}
 	var cfg Config
 	if err := yaml.Unmarshal(data, &cfg); err != nil {
-		log.Fatalf("❌ cannot parse yaml %s: %v", path, err)
+		log.Fatalf("cannot parse yaml %s: %v", path, err)
 	}
 	return &cfg
 }
@@ -130,11 +122,11 @@ func readConfigYAML(path string) *Config {
 func readSecretsYAML(path string) *Secrets {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		log.Fatalf("❌ cannot read secrets file %s: %v", path, err)
+		log.Fatalf("cannot read secrets file %s: %v", path, err)
 	}
 	var s Secrets
 	if err := yaml.Unmarshal(data, &s); err != nil {
-		log.Fatalf("❌ cannot parse secrets yaml %s: %v", path, err)
+		log.Fatalf("cannot parse secrets yaml %s: %v", path, err)
 	}
 	return &s
 }
