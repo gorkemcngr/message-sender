@@ -1,0 +1,41 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+message-sender
+cmd/api/main
+
+# Go
+*.test
+*.out
+go.work
+go.work.sum
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database & Cache
+pgdata/
+redisdata/
+
+# Secrets & Config
+configs/secrets.yaml
+configs/config.yaml
+
+# Swagger docs (generated)
+docs/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+

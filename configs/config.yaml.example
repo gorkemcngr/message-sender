@@ -1,0 +1,25 @@
+app:
+  env: local
+  port: 8080
+
+db:
+  host: localhost
+  port: 5432
+  user: postgres
+  sslmode: disable
+  maxConnections: 10
+
+redis:
+  addr: localhost:6379
+  password: ""
+  db: 0
+  ttl: 24h
+
+webhook:
+  url: https://your-webhook-url-here.com
+  authKey: your-auth-key-here
+  timeout: 10s
+
+schedule:
+  interval: 2m
+
